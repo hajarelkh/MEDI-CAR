@@ -8,9 +8,7 @@ import java.util.Date;
 @Stateless
 @LocalBean
 public class MedicalAnalyzer {
-
     private static int analysisCount = 0;
-
     /**
      * Calcule l'âge d'un patient à partir de sa date de naissance
      * Compatible avec java.util.Date et java.sql.Date
@@ -19,7 +17,6 @@ public class MedicalAnalyzer {
         if (birthDate == null) {
             return 0;
         }
-
         // Utilisation de Calendar - 100% compatible
         Calendar birthCal = Calendar.getInstance();
         birthCal.setTime(birthDate);
@@ -32,7 +29,6 @@ public class MedicalAnalyzer {
         if (nowCal.get(Calendar.DAY_OF_YEAR) < birthCal.get(Calendar.DAY_OF_YEAR)) {
             age--;
         }
-
         return age;
     }
 
